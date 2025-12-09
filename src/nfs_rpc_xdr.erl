@@ -29,9 +29,9 @@ dec_msg_type(_1, _2) ->
         <<_:_2/binary,_3:32,_/binary>> = _1,
         case _3 of
             0 ->
-                {'CALL',_2 + 4};
+                {'CALL', _2 + 4};
             1 ->
-                {'REPLY',_2 + 4}
+                {'REPLY', _2 + 4}
         end
     end.
 
@@ -56,9 +56,9 @@ dec_reply_stat(_1, _2) ->
         <<_:_2/binary,_3:32,_/binary>> = _1,
         case _3 of
             0 ->
-                {'MSG_ACCEPTED',_2 + 4};
+                {'MSG_ACCEPTED', _2 + 4};
             1 ->
-                {'MSG_DENIED',_2 + 4}
+                {'MSG_DENIED', _2 + 4}
         end
     end.
 
@@ -91,17 +91,17 @@ dec_accept_stat(_1, _2) ->
         <<_:_2/binary,_3:32,_/binary>> = _1,
         case _3 of
             0 ->
-                {'SUCCESS',_2 + 4};
+                {'SUCCESS', _2 + 4};
             1 ->
-                {'PROG_UNAVAIL',_2 + 4};
+                {'PROG_UNAVAIL', _2 + 4};
             2 ->
-                {'PROG_MISMATCH',_2 + 4};
+                {'PROG_MISMATCH', _2 + 4};
             3 ->
-                {'PROC_UNAVAIL',_2 + 4};
+                {'PROC_UNAVAIL', _2 + 4};
             4 ->
-                {'GARBAGE_ARGS',_2 + 4};
+                {'GARBAGE_ARGS', _2 + 4};
             5 ->
-                {'SYSTEM_ERR',_2 + 4}
+                {'SYSTEM_ERR', _2 + 4}
         end
     end.
 
@@ -134,9 +134,9 @@ dec_reject_stat(_1, _2) ->
         <<_:_2/binary,_3:32,_/binary>> = _1,
         case _3 of
             0 ->
-                {'RPC_MISMATCH',_2 + 4};
+                {'RPC_MISMATCH', _2 + 4};
             1 ->
-                {'AUTH_ERROR',_2 + 4}
+                {'AUTH_ERROR', _2 + 4}
         end
     end.
 
@@ -173,21 +173,21 @@ dec_auth_stat(_1, _2) ->
         <<_:_2/binary,_3:32,_/binary>> = _1,
         case _3 of
             0 ->
-                {'AUTH_OK',_2 + 4};
+                {'AUTH_OK', _2 + 4};
             1 ->
-                {'AUTH_BADCRED',_2 + 4};
+                {'AUTH_BADCRED', _2 + 4};
             2 ->
-                {'AUTH_REJECTEDCRED',_2 + 4};
+                {'AUTH_REJECTEDCRED', _2 + 4};
             3 ->
-                {'AUTH_BADVERF',_2 + 4};
+                {'AUTH_BADVERF', _2 + 4};
             4 ->
-                {'AUTH_REJECTEDVERF',_2 + 4};
+                {'AUTH_REJECTEDVERF', _2 + 4};
             5 ->
-                {'AUTH_TOOWEAK',_2 + 4};
+                {'AUTH_TOOWEAK', _2 + 4};
             6 ->
-                {'AUTH_INVALIDRESP',_2 + 4};
+                {'AUTH_INVALIDRESP', _2 + 4};
             7 ->
-                {'AUTH_FAILED',_2 + 4}
+                {'AUTH_FAILED', _2 + 4}
         end
     end.
 
@@ -226,11 +226,11 @@ dec_auth_flavor(_1, _2) ->
         <<_:_2/binary,_3:32,_/binary>> = _1,
         case _3 of
             0 ->
-                {'AUTH_NONE',_2 + 4};
+                {'AUTH_NONE', _2 + 4};
             1 ->
-                {'AUTH_SYS',_2 + 4};
+                {'AUTH_SYS', _2 + 4};
             2 ->
-                {'AUTH_SHORT',_2 + 4}
+                {'AUTH_SHORT', _2 + 4}
         end
     end.
 
@@ -246,48 +246,48 @@ dec_auth_flavor_i2a(_4) ->
 
 enc_opaque_auth(_1) ->
     case _1 of
-        {_4,_2} ->
+        {_4, _2} ->
             [enc_auth_flavor(_4),
              begin
                  _3 = io_list_len(_2),
                  if
                      _3 =< 400 ->
-                         [<<_3:32/unsigned>>,_2,enc_align(_3)];
+                         [<<_3:32/unsigned>>, _2, enc_align(_3)];
                      true ->
-                         exit({xdr,limit})
+                         exit({xdr, limit})
                  end
              end]
     end.
 
 dec_opaque_auth(_1, _2) ->
     begin
-        {_3,_4} = dec_auth_flavor(_1, _2),
-        {_5,_6} =
+        {_3, _4} = dec_auth_flavor(_1, _2),
+        {_5, _6} =
             begin
                 <<_:_4/binary,_7:32/unsigned,_/binary>> = _1,
                 if
                     _7 > 400 ->
-                        exit({xdr,limit});
+                        exit({xdr, limit});
                     true ->
                         _8 = _4 + 4,
                         <<_:_8/binary,_9:_7/binary,_/binary>> = _1,
-                        {_9,_8 + align(_7)}
+                        {_9, _8 + align(_7)}
                 end
             end,
-        {{_3,_5},_6}
+        {{_3, _5}, _6}
     end.
 
 enc_authsys_parms(_1) ->
     case _1 of
-        {_9,_7,_6,_5,_2} ->
+        {_9, _7, _6, _5, _2} ->
             [<<_9:32>>,
              begin
                  _8 = io_list_len(_7),
                  if
                      _8 =< 255 ->
-                         [<<_8:32/unsigned>>,_7,enc_align(_8)];
+                         [<<_8:32/unsigned>>, _7, enc_align(_8)];
                      true ->
-                         exit({xdr,limit})
+                         exit({xdr, limit})
                  end
              end,
              <<_6:32>>,
@@ -302,7 +302,7 @@ enc_authsys_parms(_1) ->
                                     end,
                                     _2)];
                      true ->
-                         exit({xdr,limit})
+                         exit({xdr, limit})
                  end
              end]
     end.
@@ -313,16 +313,16 @@ dec_authsys_parms(_1, _2) ->
             <<_:_2/binary,_3:32/unsigned,_/binary>> = _1,
             _4 = _2 + 4
         end,
-        {_5,_6} =
+        {_5, _6} =
             begin
                 <<_:_4/binary,_7:32/unsigned,_/binary>> = _1,
                 if
                     _7 > 255 ->
-                        exit({xdr,limit});
+                        exit({xdr, limit});
                     true ->
                         _8 = _4 + 4,
                         <<_:_8/binary,_9:_7/binary,_/binary>> = _1,
-                        {_9,_8 + align(_7)}
+                        {_9, _8 + align(_7)}
                 end
             end,
         begin
@@ -333,7 +333,7 @@ dec_authsys_parms(_1, _2) ->
             <<_:_11/binary,_12:32/unsigned,_/binary>> = _1,
             _13 = _11 + 4
         end,
-        {_14,_15} =
+        {_14, _15} =
             begin
                 <<_:_13/binary,_16:32/unsigned,_/binary>> = _1,
                 map_elem(fun(_17, _18) ->
@@ -342,20 +342,19 @@ dec_authsys_parms(_1, _2) ->
                                       _19:32/unsigned,
                                       _/binary>> =
                                         _17,
-                                    {_19,_18 + 4}
+                                    {_19, _18 + 4}
                                 end
                          end,
                          _1,
                          _13 + 4,
-                         16,
-                         _16)
+                         16, _16)
             end,
-        {{_3,_5,_10,_12,_14},_15}
+        {{_3, _5, _10, _12, _14}, _15}
     end.
 
 enc_call_body(_1) ->
     case _1 of
-        {_7,_6,_5,_4,_3,_2} ->
+        {_7, _6, _5, _4, _3, _2} ->
             [<<_7:32>>,
              <<_6:32>>,
              <<_5:32>>,
@@ -382,17 +381,17 @@ dec_call_body(_1, _2) ->
             <<_:_8/binary,_9:32/unsigned,_/binary>> = _1,
             _10 = _8 + 4
         end,
-        {_11,_12} = dec_opaque_auth(_1, _10),
-        {_13,_14} = dec_opaque_auth(_1, _12),
-        {{_3,_5,_7,_9,_11,_13},_14}
+        {_11, _12} = dec_opaque_auth(_1, _10),
+        {_13, _14} = dec_opaque_auth(_1, _12),
+        {{_3, _5, _7, _9, _11, _13}, _14}
     end.
 
 enc_accepted_reply(_1) ->
     case _1 of
-        {_7,_2} ->
+        {_7, _2} ->
             [enc_opaque_auth(_7),
              case _2 of
-                 {_3,_4} ->
+                 {_3, _4} ->
                      [enc_accept_stat(_3),
                       case _3 of
                           'SUCCESS' ->
@@ -400,12 +399,12 @@ enc_accepted_reply(_1) ->
                                   0 ->
                                       _4;
                                   _ ->
-                                      exit({xdr,limit})
+                                      exit({xdr, limit})
                               end;
                           'PROG_MISMATCH' ->
                               case _4 of
-                                  {_6,_5} ->
-                                      [<<_6:32>>,<<_5:32>>]
+                                  {_6, _5} ->
+                                      [<<_6:32>>, <<_5:32>>]
                               end;
                           _ ->
                               []
@@ -415,8 +414,8 @@ enc_accepted_reply(_1) ->
 
 dec_accepted_reply(_1, _2) ->
     begin
-        {_3,_4} = dec_opaque_auth(_1, _2),
-        {_5,_6} =
+        {_3, _4} = dec_opaque_auth(_1, _2),
+        {_5, _6} =
             begin
                 <<_:_4/binary,_7:32/signed,_/binary>> = _1,
                 _10 = _4 + 4,
@@ -426,9 +425,9 @@ dec_accepted_reply(_1, _2) ->
                             <<_:_10/binary,_8:0/binary,_/binary>> = _1,
                             _9 = _10 + 0
                         end,
-                        {{'SUCCESS',_8},_9};
+                        {{'SUCCESS', _8}, _9};
                     2 ->
-                        {_8,_9} =
+                        {_8, _9} =
                             begin
                                 begin
                                     <<_:_10/binary,
@@ -444,27 +443,27 @@ dec_accepted_reply(_1, _2) ->
                                         _1,
                                     _15 = _13 + 4
                                 end,
-                                {{_12,_14},_15}
+                                {{_12, _14}, _15}
                             end,
-                        {{'PROG_MISMATCH',_8},_9};
+                        {{'PROG_MISMATCH', _8}, _9};
                     _ ->
-                        {_8,_9} = {void,_10},
+                        {_8, _9} = {void, _10},
                         _11 = dec_accept_stat_i2a(_7),
-                        {{_11,_8},_9}
+                        {{_11, _8}, _9}
                 end
             end,
-        {{_3,_5},_6}
+        {{_3, _5}, _6}
     end.
 
 enc_rejected_reply(_1) ->
     case _1 of
-        {_2,_3} ->
+        {_2, _3} ->
             [enc_reject_stat(_2),
              case _2 of
                  'RPC_MISMATCH' ->
                      case _3 of
-                         {_5,_4} ->
-                             [<<_5:32>>,<<_4:32>>]
+                         {_5, _4} ->
+                             [<<_5:32>>, <<_4:32>>]
                      end;
                  'AUTH_ERROR' ->
                      enc_auth_stat(_3)
@@ -477,7 +476,7 @@ dec_rejected_reply(_1, _2) ->
         _6 = _2 + 4,
         case _3 of
             0 ->
-                {_4,_5} =
+                {_4, _5} =
                     begin
                         begin
                             <<_:_6/binary,_7:32/unsigned,_/binary>> = _1,
@@ -487,18 +486,18 @@ dec_rejected_reply(_1, _2) ->
                             <<_:_8/binary,_9:32/unsigned,_/binary>> = _1,
                             _10 = _8 + 4
                         end,
-                        {{_7,_9},_10}
+                        {{_7, _9}, _10}
                     end,
-                {{'RPC_MISMATCH',_4},_5};
+                {{'RPC_MISMATCH', _4}, _5};
             1 ->
-                {_4,_5} = dec_auth_stat(_1, _6),
-                {{'AUTH_ERROR',_4},_5}
+                {_4, _5} = dec_auth_stat(_1, _6),
+                {{'AUTH_ERROR', _4}, _5}
         end
     end.
 
 enc_reply_body(_1) ->
     case _1 of
-        {_2,_3} ->
+        {_2, _3} ->
             [enc_reply_stat(_2),
              case _2 of
                  'MSG_ACCEPTED' ->
@@ -514,20 +513,20 @@ dec_reply_body(_1, _2) ->
         _6 = _2 + 4,
         case _3 of
             0 ->
-                {_4,_5} = dec_accepted_reply(_1, _6),
-                {{'MSG_ACCEPTED',_4},_5};
+                {_4, _5} = dec_accepted_reply(_1, _6),
+                {{'MSG_ACCEPTED', _4}, _5};
             1 ->
-                {_4,_5} = dec_rejected_reply(_1, _6),
-                {{'MSG_DENIED',_4},_5}
+                {_4, _5} = dec_rejected_reply(_1, _6),
+                {{'MSG_DENIED', _4}, _5}
         end
     end.
 
 enc_rpc_msg(_1) ->
     case _1 of
-        {_5,_2} ->
+        {_5, _2} ->
             [<<_5:32>>,
              case _2 of
-                 {_3,_4} ->
+                 {_3, _4} ->
                      [enc_msg_type(_3),
                       case _3 of
                           'CALL' ->
@@ -544,20 +543,20 @@ dec_rpc_msg(_1, _2) ->
             <<_:_2/binary,_3:32/unsigned,_/binary>> = _1,
             _4 = _2 + 4
         end,
-        {_5,_6} =
+        {_5, _6} =
             begin
                 <<_:_4/binary,_7:32/signed,_/binary>> = _1,
                 _10 = _4 + 4,
                 case _7 of
                     0 ->
-                        {_8,_9} = dec_call_body(_1, _10),
-                        {{'CALL',_8},_9};
+                        {_8, _9} = dec_call_body(_1, _10),
+                        {{'CALL', _8}, _9};
                     1 ->
-                        {_8,_9} = dec_reply_body(_1, _10),
-                        {{'REPLY',_8},_9}
+                        {_8, _9} = dec_reply_body(_1, _10),
+                        {{'REPLY', _8}, _9}
                 end
             end,
-        {{_3,_5},_6}
+        {{_3, _5}, _6}
     end.
 
 map_elem(Fun, Bin, Off, infinity, N) ->

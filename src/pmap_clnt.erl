@@ -16,9 +16,9 @@ pmapproc_callit_2(Clnt, _1) ->
 pmapproc_callit_2(Clnt, _1, Timeout) ->
     _2 = [pmap_xdr:enc_call_args(_1)],
     case nfs_rpc_client:call(Clnt, 5, _2, Timeout) of
-        {ok,_3} ->
-            {Reply,_} = pmap_xdr:dec_call_result(_3, 0),
-            {ok,Reply};
+        {ok, _3} ->
+            {Reply, _} = pmap_xdr:dec_call_result(_3, 0),
+            {ok, Reply};
         Error ->
             Error
     end.
@@ -29,9 +29,9 @@ pmapproc_dump_2(Clnt) ->
 pmapproc_dump_2(Clnt, Timeout) ->
     _1 = [],
     case nfs_rpc_client:call(Clnt, 4, _1, Timeout) of
-        {ok,_2} ->
-            {Reply,_} = pmap_xdr:dec_pmaplist(_2, 0),
-            {ok,Reply};
+        {ok, _2} ->
+            {Reply, _} = pmap_xdr:dec_pmaplist(_2, 0),
+            {ok, Reply};
         Error ->
             Error
     end.
@@ -42,13 +42,13 @@ pmapproc_getport_2(Clnt, _1) ->
 pmapproc_getport_2(Clnt, _1, Timeout) ->
     _2 = [pmap_xdr:enc_mapping(_1)],
     case nfs_rpc_client:call(Clnt, 3, _2, Timeout) of
-        {ok,_3} ->
-            {Reply,_} =
+        {ok, _3} ->
+            {Reply, _} =
                 begin
                     <<_:0/binary,_4:32/unsigned,_/binary>> = _3,
-                    {_4,0 + 4}
+                    {_4, 0 + 4}
                 end,
-            {ok,Reply};
+            {ok, Reply};
         Error ->
             Error
     end.
@@ -59,8 +59,8 @@ pmapproc_unset_2(Clnt, _1) ->
 pmapproc_unset_2(Clnt, _1, Timeout) ->
     _2 = [pmap_xdr:enc_mapping(_1)],
     case nfs_rpc_client:call(Clnt, 2, _2, Timeout) of
-        {ok,_3} ->
-            {Reply,_} =
+        {ok, _3} ->
+            {Reply, _} =
                 begin
                     begin
                         <<_:0/binary,_5:32/unsigned,_/binary>> = _3,
@@ -72,9 +72,9 @@ pmapproc_unset_2(Clnt, _1, Timeout) ->
                                     true
                             end
                     end,
-                    {_4,0 + 4}
+                    {_4, 0 + 4}
                 end,
-            {ok,Reply};
+            {ok, Reply};
         Error ->
             Error
     end.
@@ -85,8 +85,8 @@ pmapproc_set_2(Clnt, _1) ->
 pmapproc_set_2(Clnt, _1, Timeout) ->
     _2 = [pmap_xdr:enc_mapping(_1)],
     case nfs_rpc_client:call(Clnt, 1, _2, Timeout) of
-        {ok,_3} ->
-            {Reply,_} =
+        {ok, _3} ->
+            {Reply, _} =
                 begin
                     begin
                         <<_:0/binary,_5:32/unsigned,_/binary>> = _3,
@@ -98,9 +98,9 @@ pmapproc_set_2(Clnt, _1, Timeout) ->
                                     true
                             end
                     end,
-                    {_4,0 + 4}
+                    {_4, 0 + 4}
                 end,
-            {ok,Reply};
+            {ok, Reply};
         Error ->
             Error
     end.
@@ -111,9 +111,9 @@ pmapproc_null_2(Clnt) ->
 pmapproc_null_2(Clnt, Timeout) ->
     _1 = [],
     case nfs_rpc_client:call(Clnt, 0, _1, Timeout) of
-        {ok,_2} ->
-            {Reply,_} = {void,0},
-            {ok,Reply};
+        {ok, _2} ->
+            {Reply, _} = {void, 0},
+            {ok, Reply};
         Error ->
             Error
     end.

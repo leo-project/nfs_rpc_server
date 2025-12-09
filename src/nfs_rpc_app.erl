@@ -60,8 +60,12 @@ start_rpc_server([#nfs_rpc_app_arg{
                                              integer_to_list(V))}
                 end, lists:seq(ProgVsnLo, ProgVsnHi)),
     NewArg = Arg#nfs_rpc_app_arg{prg_vsns = PrgVsns, state = State},
-    %% start server via ranch
-    ranch:start_listener(Ref, NbAcceptors, ranch_tcp, TransOpts, nfs_rpc_proto, NewArg),
+    %% start server via ranch (Ranch 2.x API)
+    RanchTransOpts = #{
+        socket_opts => TransOpts,
+        num_acceptors => NbAcceptors
+    },
+    ranch:start_listener(Ref, ranch_tcp, RanchTransOpts, nfs_rpc_proto, NewArg),
     register_with_portmapper(NewArg, UsePmap),
     start_rpc_server(Tail, [NewArg|Acc]).
 

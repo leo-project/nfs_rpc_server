@@ -4,7 +4,7 @@
 %% NFS RPC Server
 %%
 %% Copyright (c) 2012-2018 Rakuten, Inc.
-%% Copyright (c) 2019-2020 Lions Data, Ltd.
+%% Copyright (c) 2019-2025 Lions Data, Ltd.
 %%
 %% This file is provided to you under the Apache License,
 %% Version 2.0 (the "License"); you may not use this file
@@ -24,7 +24,7 @@
 {application, nfs_rpc_server,
  [
   {description, "Sun RPC(RFC1057) server"},
-  {vsn, "0.2.8"},
+  {vsn, "0.3.0"},
   {modules, []},
   {registered, []},
   {applications, [kernel, stdlib, ranch]},
@@ -42,6 +42,8 @@
                   module,   %% module to be used for implementing rpc callback funcs
                   [],       %% init argments passed to module when starting this app
                   []}       %% state to be used for storing arbitrary values
-                ]}]}
+                ]}]},
+  {licenses, ["Apache-2.0"]},
+  {links, [{"GitHub", "https://github.com/leo-project/nfs_rpc_server"}]}
  ]
 }.
