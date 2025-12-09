@@ -76,7 +76,7 @@ reply(Clnt, Status, Bytes) ->
 %%          {stop, Reason}
 %%----------------------------------------------------------------------
 init(Ref, Socket, Transport, State) ->
-    ok = ranch:accept_ack(Ref),
+    {ok, _} = ranch:handshake(Ref),
     wait_request(<<>>, Socket, Transport, State).
 
 wait_request(Buffer, Socket, Transport, State) ->

@@ -1,6 +1,12 @@
 *.beam
 *.swp
-ebin
+*.plt
+ebin/
 .eunit/
-deps/
 .rebar/
+.rebar3/
+_build/
+deps/
+rebar.lock
+doc/
+log/
