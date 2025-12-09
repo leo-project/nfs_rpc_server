@@ -9,8 +9,8 @@
 
 enc_mapping(_1) ->
     case _1 of
-        {_5,_4,_3,_2} ->
-            [<<_5:32>>,<<_4:32>>,<<_3:32>>,<<_2:32>>]
+        {_5, _4, _3, _2} ->
+            [<<_5:32>>, <<_4:32>>, <<_3:32>>, <<_2:32>>]
     end.
 
 dec_mapping(_1, _2) ->
@@ -31,7 +31,7 @@ dec_mapping(_1, _2) ->
             <<_:_8/binary,_9:32/unsigned,_/binary>> = _1,
             _10 = _8 + 4
         end,
-        {{_3,_5,_7,_9},_10}
+        {{_3, _5, _7, _9}, _10}
     end.
 
 enc_pmaplist(_1) ->
@@ -41,8 +41,8 @@ enc_pmaplist(_1) ->
         _ ->
             [<<1:32>>,
              case _1 of
-                 {_3,_2} ->
-                     [enc_mapping(_3),enc_pmaplist(_2)]
+                 {_3, _2} ->
+                     [enc_mapping(_3), enc_pmaplist(_2)]
              end]
     end.
 
@@ -52,25 +52,25 @@ dec_pmaplist(_1, _2) ->
         _4 = _2 + 4,
         if
             _3 == 0 ->
-                {void,_4};
+                {void, _4};
             _3 == 1 ->
                 begin
-                    {_5,_6} = dec_mapping(_1, _4),
-                    {_7,_8} = dec_pmaplist(_1, _6),
-                    {{_5,_7},_8}
+                    {_5, _6} = dec_mapping(_1, _4),
+                    {_7, _8} = dec_pmaplist(_1, _6),
+                    {{_5, _7}, _8}
                 end
         end
     end.
 
 enc_call_args(_1) ->
     case _1 of
-        {_6,_5,_4,_2} ->
+        {_6, _5, _4, _2} ->
             [<<_6:32>>,
              <<_5:32>>,
              <<_4:32>>,
              begin
                  _3 = io_list_len(_2),
-                 [<<_3:32/unsigned>>,_2,enc_align(_3)]
+                 [<<_3:32/unsigned>>, _2, enc_align(_3)]
              end]
     end.
 
@@ -88,23 +88,23 @@ dec_call_args(_1, _2) ->
             <<_:_6/binary,_7:32/unsigned,_/binary>> = _1,
             _8 = _6 + 4
         end,
-        {_9,_10} =
+        {_9, _10} =
             begin
                 <<_:_8/binary,_11:32/unsigned,_/binary>> = _1,
                 _12 = _8 + 4,
                 <<_:_12/binary,_13:_11/binary,_/binary>> = _1,
-                {_13,_12 + align(_11)}
+                {_13, _12 + align(_11)}
             end,
-        {{_3,_5,_7,_9},_10}
+        {{_3, _5, _7, _9}, _10}
     end.
 
 enc_call_result(_1) ->
     case _1 of
-        {_4,_2} ->
+        {_4, _2} ->
             [<<_4:32>>,
              begin
                  _3 = io_list_len(_2),
-                 [<<_3:32/unsigned>>,_2,enc_align(_3)]
+                 [<<_3:32/unsigned>>, _2, enc_align(_3)]
              end]
     end.
 
@@ -114,14 +114,14 @@ dec_call_result(_1, _2) ->
             <<_:_2/binary,_3:32/unsigned,_/binary>> = _1,
             _4 = _2 + 4
         end,
-        {_5,_6} =
+        {_5, _6} =
             begin
                 <<_:_4/binary,_7:32/unsigned,_/binary>> = _1,
                 _8 = _4 + 4,
                 <<_:_8/binary,_9:_7/binary,_/binary>> = _1,
-                {_9,_8 + align(_7)}
+                {_9, _8 + align(_7)}
             end,
-        {{_3,_5},_6}
+        {{_3, _5}, _6}
     end.
 
 io_list_len(L) -> io_list_len(L, 0).
